@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ifindex version="1.0" xmlns="http://babel.ifarchive.org/protocol/iFiction/">
+	<story>
+		<identification>
+			<ifid>C2AF99B7-84E9-4C89-9CA1-F60FE853A7D7</ifid>
+			<format>urqw</format>
+		</identification>
+		<bibliographic>
+			<title>Джим из Космоса</title>
+			<author>Даниэль Родригес Риверо и Никита Цейковец</author>
+			<language>ru</language>
+			<firstpublished>2026-02-16</firstpublished>
+			<genre>Юмор</genre>
+			<group>URQ</group>
+			<description>Ты — Джим, сотрудник полицейского участка «Космос 1», самого эксцентричного в галактике. Твоя смена вот-вот закончится, когда начальник вызывает тебя в свой кабинет. Вселенная нуждается в тебе. Готов ли ты принять этот вызов?<br/>Это компьютерная версия книги-игры в стиле классических книг серии «Выбери себе приключение», но без какой-либо связи с ними, в которой тебе предстоит выбирать между различными вариантами, чтобы привести главного героя к успешному завершению и не погибнуть в процессе.<br/>В этой игре тебя ждёт множество разнообразных приключений, которые ты сможешь пережить вместе с самым крутым полицейским в галактике — Джимом (пока что без фамилии). Ты посетишь экзотические планеты, влюбишься в существ, от которых в любом другом месте тебя бы стошнило, и посмеёшься (по крайней мере, я на это надеюсь) над самыми нелепыми ситуациями.<br/>Тебе предстоит обеспечить максимально успешное завершение дня. Решения за тобой. Удачи!<br/>На основе второго издания: Rodríguez Rivero, Daniel. Jim del Espacio Exterior / Daniel Rodríguez Rivero. — Segunda edición. — D2R Ediciones, octubre 2023. — 141 p. — ISBN 979-8-86297-702-8.<br/>Портирование на UrqW и перевод с испанского: Никита Цейковец<br/>В игре используется музыка Джейсона Шоу с Audionautix.com</description>
+		</bibliographic>
+		<contacts>
+			<url>https://urqw.github.io/UrqW/?id=jim_from_outer_space_ru</url>
+			<authoremail>tseikovets@rambler.ru</authoremail>
+		</contacts>
+		<colophon>
+			<generator>UrqW Game Template</generator>
+			<originated>2026-02-15</originated>
+		</colophon>
+	</story>
+</ifindex>
