@@ -11,6 +11,11 @@ $('.navbar-right').hide();
 	* Infrastructure for expanding and collapsing lists of notes
  */
 
+// Prevent  default behavior of links that expand/collapse lists of notes
+$('#textfield').on('click', 'a[data-toggle="collapse"]', function(e) {
+	e.preventDefault();
+});
+
 // Function that converts an array of strings into an HTML list
 window.notesList = function(str) {
 	try {
