@@ -16,8 +16,8 @@ $('#textfield').on('click', 'a[data-toggle="collapse"]', function(e) {
 	e.preventDefault();
 });
 
-// Function that converts an array of strings into an HTML list
-window.notesList = function(str) {
+// URQL function that converts an array of strings into an HTML list
+functions.noteslist = function(str = '') {
 	try {
 		const arr = JSON.parse(str);
 		if (!Array.isArray(arr)) {

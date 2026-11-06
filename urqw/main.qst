@@ -63,12 +63,11 @@ btn #return_loc$, ⏪ Вернуться на страницу #return_loc$.
 end
 
 :notes_section
-javascript = "notesList('" + notes_text + "');"
 pln #/$<h3><a id="notes_lnk" href="#" class="collapsed" data-toggle="collapse" data-target="#notes_text" aria-expanded="false" aria-controls="notes">
 _Примечания переводчика
 _ <span class="glyphicon glyphicon-chevron-down pull-right" aria-hidden="true"></span>
 _</a></h3>
-_<div id="notes_text" class="collapse">#javascript$</div>
+_<div id="notes_text" class="collapse">#NotesList(notes_text)$</div>
 end
 
 :1
