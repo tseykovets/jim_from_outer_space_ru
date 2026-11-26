@@ -4,9 +4,6 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-// Hide unnecessary UI elements
-$('.navbar-right').hide();
-
 /*
 	* Infrastructure for expanding and collapsing lists of notes
  */
@@ -94,7 +91,7 @@ Client.prototype.drawButtons = function() {
 
 /**
  * Typography - plugin for UrqW <https://github.com/urqw/typography>
- * Copyright (C) 2025 Nikita Tseykovets <tseikovets@rambler.ru>
+ * Copyright (C) 2025, 2026 Nikita Tseykovets <tseikovets@rambler.ru>
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
@@ -107,20 +104,23 @@ const drawButtonsOriginal = Client.prototype.drawButtons;
 // Override original functions
 
 Player.prototype.print = function(text, br) {
-	text = typography(text);
+	text = functions.typography(text);
 	return printOriginal.call(this, text, br);
 }
 
 Client.prototype.drawButtons = function() {
 	GlobalPlayer.buttons.forEach(button => {
-		button.desc = typography(button.desc);
+		button.desc = functions.typography(button.desc);
 	});
 	return drawButtonsOriginal.call(this);
 };
 
-// Typographic transformation function
-window.typography = function(text, lang = '') {
-	if (Game.getVar('urqw_typography_off') > 0) return text;
+// Returns text with typographic transformations.
+functions.typography = function(text, lang = '') {
+	if (arguments.length < 1 || arguments.length > 2) {
+		throw new Error('The typography() function takes 1 or 2 arguments.');
+	}
+	if (Game.getVar('urqw_typography_off')) return text;
 
 	if (!lang) {
 		const urqwTypographyLang = Game.getVar('urqw_typography_lang');
@@ -159,16 +159,16 @@ window.typography = function(text, lang = '') {
 				part = part.replace(/\u0443\u0306/g, '\u045E');
 				// Replace typewriter apostrophe with right apostrophe
 				part = part.replace(/'/g, '\u2019');
-				// Replace  typewriter quotation mark with Â«outsideÂ» and â€insideâ€œ quotes
+				// Replace  typewriter quotation mark with «outside» and „inside“ quotes
 				part = replaceQuotes(part, '\u00AB', '\u00BB', '\u201E', '\u201C');
 				break;
 			// German
 			case 'de':
 				// Replace typewriter apostrophe with right apostrophe
 				part = part.replace(/'/g, '\u2019');
-				// Replace  typewriter quotation mark with Â»outsideÂ« and â€ºinsideâ€¹ quotes
+				// Replace  typewriter quotation mark with »outside« and ›inside‹ quotes
 				part = replaceQuotes(part, '\u00BB', '\u00AB', '\u203A', '\u2039');
-				// Replace  typewriter quotation mark with â€outsideâ€œ and â€šinsideâ€˜ quotes
+				// Replace  typewriter quotation mark with „outside“ and ‚inside‘ quotes
 				//part = replaceQuotes(part, '\u201E', '\u201C', '\u201A', '\u2018');
 				break;
 			// English
@@ -177,7 +177,7 @@ window.typography = function(text, lang = '') {
 			case 'en-us':
 				// Replace typewriter apostrophe with right apostrophe
 				part = part.replace(/'/g, '\u2019');
-				// Replace  typewriter quotation mark with â€œoutsideâ€ and â€˜insideâ€™ quotes
+				// Replace  typewriter quotation mark with “outside” and ‘inside’ quotes
 				part = replaceQuotes(part, '\u201C', '\u201D', '\u2018', '\u2019');
 				break;
 			// English (United Kingdom / Great Britain)
@@ -185,26 +185,26 @@ window.typography = function(text, lang = '') {
 			case 'en-uk':
 				// Replace typewriter apostrophe with right apostrophe
 				part = part.replace(/'/g, '\u2019');
-				// Replace  typewriter quotation mark with â€˜outsideâ€™ and â€œinsideâ€ quotes
+				// Replace  typewriter quotation mark with ‘outside’ and “inside” quotes
 				part = replaceQuotes(part, '\u2018', '\u2019', '\u201C', '\u201D');
 				break;
 			// Spanish
 			case 'es':
-				// Replace  typewriter quotation mark with Â«outsideÂ» and â€œinsideâ€ quotes
+				// Replace  typewriter quotation mark with «outside» and “inside” quotes
 				part = replaceQuotes(part, '\u00AB', '\u00BB', '\u201C', '\u201D');
 				break;
 			// French
 			case 'fr':
 				// Replace typewriter apostrophe with right apostrophe
 				part = part.replace(/'/g, '\u2019');
-				// Replace  typewriter quotation mark with Â«â€¯outsideâ€¯Â» and â€œâ€¯insideâ€¯â€ quotes
+				// Replace  typewriter quotation mark with « outside » and “ inside ” quotes
 				part = replaceQuotes(part, '\u00AB\u202F', '\u202F\u00BB', '\u201C\u202F', '\u202F\u201D');
 				break;
 			// Italian
 			case 'it':
 				// Replace typewriter apostrophe with right apostrophe
 				part = part.replace(/'/g, '\u2019');
-				// Replace  typewriter quotation mark with Â«outsideÂ» and â€œinsideâ€ quotes
+				// Replace  typewriter quotation mark with «outside» and “inside” quotes
 				part = replaceQuotes(part, '\u00AB', '\u00BB', '\u201C', '\u201D');
 				break;
 			// Russian
@@ -217,7 +217,7 @@ window.typography = function(text, lang = '') {
 				part = part.replace(/\u0418\u0306/g, '\u0419');
 				// Replace cyrillic small letter i plus combining breve with cyrillic small letter short i
 				part = part.replace(/\u0438\u0306/g, '\u0439');
-				// Replace  typewriter quotation mark with Â«outsideÂ» and â€insideâ€œ quotes
+				// Replace  typewriter quotation mark with «outside» and „inside“ quotes
 				part = replaceQuotes(part, '\u00AB', '\u00BB', '\u201E', '\u201C');
 				break;
 			// Ukrainian
@@ -228,9 +228,9 @@ window.typography = function(text, lang = '') {
 				part = part.replace(/\u0438\u0306/g, '\u0439');
 				// Replace typewriter apostrophe with right apostrophe
 				part = part.replace(/'/g, '\u2019');
-				// Replace  typewriter quotation mark with Â«outsideÂ» and â€insideâ€œ quotes
+				// Replace  typewriter quotation mark with «outside» and „inside“ quotes
 				//part = replaceQuotes(part, '\u00AB', '\u00BB', '\u201E', '\u201C');
-				// Replace  typewriter quotation mark with Â«outsideÂ» and â€œinsideâ€ quotes
+				// Replace  typewriter quotation mark with «outside» and “inside” quotes
 				part = replaceQuotes(part, '\u00AB', '\u00BB', '\u201C', '\u201D');
 				break;
 		}

@@ -8,6 +8,7 @@ SPDX-License-Identifier: CC-BY-NC-SA-4.0
 
 :start
 varkill
+UIHide("inv", true)
 pln <h1>Джим из Космоса</h1>
 pln <div class="bold_centered">© 2007 Даниэль Родригес Риверо</div>
 pln #/$#/$
